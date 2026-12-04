@@ -1,0 +1,9 @@
+===== PIZZA-licious =====
+Order placed: 12/04/2026 03:04 AM
+
+Customer: Dave (dave@saves.com)
+
+1) Large Iced Tea Drink $3.00
+2) Garlic Knots $1.50
+
+TOTAL: $4.50
