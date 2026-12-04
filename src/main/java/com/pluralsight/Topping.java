@@ -29,7 +29,6 @@ public class Topping {
                 return extraPrices[indexOf(size)];
             }
 
-            // explicit mapping — can't silently break if enum order changes
             private static int indexOf(Pizza.Size size) {
                 return switch (size) {
                     case Personal -> 0;
@@ -39,7 +38,7 @@ public class Topping {
             }
         }
 
-        // ---------- Fields ----------
+        // fields
         private final String name;
         private final Type type;
         private final boolean extra;
