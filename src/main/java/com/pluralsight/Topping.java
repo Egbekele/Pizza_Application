@@ -13,11 +13,14 @@ public class Topping {
             private final double[] prices;
             private final double[] extraPrices;
 
+
+            // constructors
             Type(double[] prices, double[] extraPrices) {
                 this.prices = prices;
                 this.extraPrices = extraPrices;
             }
 
+            // getters
             public double getPrice(Pizza.Size size) {
                 return prices[indexOf(size)];
             }
