@@ -3,6 +3,8 @@ package com.pluralsight;
 import java.util.Scanner;
 
 public class Screen {
+
+    // list of the toppings
     private static final String[] MEATS = {"Pepperoni", "Sausage", "Ham", "Bacon", "Chicken", "Meatball"};
     private static final String[] CHEESES = {"Mozzarella", "Parmesan", "Ricotta", "Goat Cheese", "Feta"};
     private static final String[] REGULAR_TOPPINGS = {"Onions", "Mushrooms", "Bell Peppers", "Olives",
@@ -11,11 +13,12 @@ public class Screen {
     private static final String[] SIDES = {"Red Pepper", "Parmesan"};
     private static final String[] DRINK_FLAVORS = {"Cola", "Lemonade", "Iced Tea", "Root Beer", "Water"};
 
+    // creating scanner
     private final Scanner scanner = new Scanner(System.in);
     private final Receipt receiptWriter = new Receipt();
     private Order order;
 
-    // ---------- Home Screen ----------
+    // Creating the homescreen (Holds two options)
     public void homeScreen() {
         while (true) {
             System.out.println("\n===== Welcome to PIZZA-licious =====");
@@ -23,6 +26,7 @@ public class Screen {
             System.out.println("0) Exit");
             int choice = readNumber("Choose an option: ", 0, 1);
 
+            // prompts the user to enter in their info
             if (choice == 1) {
                 order = new Order();
                 String name = readText("Name for the order: ");
@@ -36,7 +40,7 @@ public class Screen {
         }
     }
 
-    // ---------- Order Screen ----------
+    // Creating the Order screen
     private void orderScreen() {
         while (true) {
             System.out.println("\n===== Your Order =====");
@@ -57,7 +61,7 @@ public class Screen {
                 case 2 -> addDrink();
                 case 3 -> addGarlicKnots();
                 case 4 -> {
-                    // checkout() returns true when the order is finished (confirmed or cancelled)
+                    // The checkout if the order is Finished or cancelled
                     if (checkout()) return;
                 }
                 case 0 -> {
@@ -69,12 +73,12 @@ public class Screen {
         }
     }
 
-    // ---------- Add Pizza ----------
+    // Creating the Pizza
     private void addPizza() {
         System.out.println("\n--- Build Your Pizza ---");
         Pizza.Crust crust = chooseFrom("Select your crust:", Pizza.Crust.values());
         Pizza.Size size = chooseFrom("Pizza size:", Pizza.Size.values());
-        Pizza pizza = new Pizza(size, crust, false);   // stuffed crust is asked at the end
+        Pizza pizza = new Pizza(size, crust, false);
 
         addToppings(pizza, "Meats (premium)", MEATS, Topping.Type.MEAT);
         addToppings(pizza, "Cheeses (premium)", CHEESES, Topping.Type.CHEESE);
@@ -88,7 +92,7 @@ public class Screen {
         System.out.println("Pizza added!");
     }
 
-    // Lets the user pick toppings of one type, one at a time, until they enter 0.
+    // continuing to pick until you confirm or exit
     private void addToppings(Pizza pizza, String heading, String[] options, Topping.Type type) {
         while (true) {
             System.out.println("\n" + heading + ":");
@@ -106,7 +110,8 @@ public class Screen {
         }
     }
 
-    // ---------- Add Drink ----------
+    // Creating the addons
+    // Creating the Drink
     private void addDrink() {
         Drinks.DrinkSize size = chooseFrom("Drink size:", Drinks.DrinkSize.values());
         String flavor = chooseFrom("Flavor:", DRINK_FLAVORS);
@@ -114,14 +119,14 @@ public class Screen {
         System.out.println("Drink added!");
     }
 
-    // ---------- Add Garlic Knots ----------
+    // Creating the Garlic
     private void addGarlicKnots() {
         order.addItem(new GarlicKnots());
         System.out.println("Garlic knots added!");
     }
 
-    // ---------- Checkout ----------
-    // Returns true if the order is done (confirmed or cancelled), false to go back to the order screen.
+    // Lastly the checkout
+    // until the order is confirm or cancelled the program runs
     private boolean checkout() {
         if (!order.isValid()) {
             System.out.println("Your order is empty. Add a pizza, a drink or garlic knots first.");
@@ -146,9 +151,9 @@ public class Screen {
         return true;
     }
 
-    // ---------- Input helpers ----------
 
-    // Prints a numbered menu of any array (enum values or strings) and returns the user's pick.
+
+    // Choosing based on the numbers on the menu
     private <T> T chooseFrom(String heading, T[] options) {
         System.out.println("\n" + heading);
         for (int i = 0; i < options.length; i++) {
@@ -158,7 +163,7 @@ public class Screen {
         return options[choice - 1];
     }
 
-    // Keeps asking until the user types a whole number between min and max.
+    // doesn't break the program, it will keep asking until it gets a whole number
     private int readNumber(String prompt, int min, int max) {
         while (true) {
             System.out.print(prompt);
@@ -169,7 +174,6 @@ public class Screen {
                     return number;
                 }
             } catch (NumberFormatException e) {
-                // falls through to the message below
             }
             System.out.println("Please enter a number from " + min + " to " + max + ".");
         }
