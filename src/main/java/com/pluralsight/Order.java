@@ -1,4 +1,6 @@
 package com.pluralsight;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Order{
         // Fields
@@ -46,7 +48,7 @@ public class Order{
                 if (item instanceof Pizza) {
                     hasPizza = true;
                 }
-                if (item instanceof Drink || item instanceof GarlicKnots) {
+                if (item instanceof Drinks || item instanceof GarlicKnots) {
                     hasDrinkOrKnots = true;
                 }
             }
