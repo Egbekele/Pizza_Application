@@ -7,17 +7,18 @@ public class Order{
         private final List<OrderItem> items = new ArrayList<>();
         private Customer customer;
 
-        // Customer getter and setter
+        // Customer setter
         public void setCustomer(Customer customer) {
             this.customer = customer;
         }
 
+        // getters
         public Customer getCustomer() {
             return customer;
         }
 
         // Adds a pizza, drink or garlic knots.
-        // New items go at the end of the list, so the newest shows last.
+        // the order of how the list should go, new items go at the end of the list
         public void addItem(OrderItem item) {
             items.add(item);
         }
@@ -26,7 +27,7 @@ public class Order{
             return List.copyOf(items);
         }
 
-        // Adds up the price of every item
+        // Adding up the prices of every item that was picked
         public double getTotal() {
             double total = 0;
             for (OrderItem item : items) {
@@ -35,7 +36,7 @@ public class Order{
             return total;
         }
 
-        // Rule: an order with 0 pizzas must have garlic knots or a drink.
+        // An order with 0 pizzas must have purchased garlic knots or a drink.
         public boolean isValid() {
             if (items.isEmpty()) {
                 return false;
