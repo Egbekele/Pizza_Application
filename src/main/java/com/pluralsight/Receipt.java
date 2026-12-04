@@ -1,6 +1,5 @@
 package com.pluralsight;
 
-import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.time.LocalDateTime;
@@ -15,7 +14,7 @@ public class Receipt {
     //  Returning file name
     public String saveReceipt(Order order) {
         // creates the folder
-        new File(FOLDER).mkdirs();
+       // new File(FOLDER).mkdirs();
 
         // when the customer confirm their order
         LocalDateTime placedAt = LocalDateTime.now();
