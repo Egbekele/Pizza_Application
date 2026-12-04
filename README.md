@@ -226,16 +226,18 @@ src/main/java/com/pluralsight/
 
 ```java
 public String saveReceipt(Order order) {
-    new File(FOLDER).mkdirs();                        // makes the receipts folder the first time
     LocalDateTime placedAt = LocalDateTime.now();     // the moment the customer confirms
     String fileName = placedAt.format(FILE_NAME) + ".txt";   // e.g. 20261204-025433.txt
 
-    try (FileWriter writer = new FileWriter(FOLDER + "/" + fileName)) {
+    try {
+        FileWriter writer = new FileWriter(FOLDER + "/" + fileName);
         writer.write("===== PIZZA-licious =====\n");
         writer.write("Order placed: " + placedAt.format(PRINTED) + "\n\n");
         writer.write(order.getDetails() + "\n");
+        writer.close();
         return fileName;
-    } catch (IOException e) {
+    }
+    catch (IOException e) {
         System.out.println("Could not save receipt: " + e.getMessage());
         return null;
     }
@@ -243,7 +245,7 @@ public String saveReceipt(Order order) {
 ```
 
 - Each file name comes from the date and time, so no receipt overwrites another.
-- `try` with resources closes the file automatically.
+- `writer.close()` finishes saving and closes the file.
 - If saving fails, `catch` shows a message instead of crashing the app.
 - It writes `order.getDetails()`, so the receipt matches exactly what the customer saw at checkout.
 
@@ -258,7 +260,7 @@ public String saveReceipt(Order order) {
    ```
 2. Open the folder in IntelliJ.
 3. Open `src/main/java/com/pluralsight/Main.java` and click the green ▶ next to `main`.
-4. Receipts appear in the `receipts/` folder in the project root.
+4. Receipts appear in the `receipts/` folder in the project root. The folder must exist; it's included in the repo.
 
 **From the terminal**
 ```bash
