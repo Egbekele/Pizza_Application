@@ -1,0 +1,13 @@
+===== PIZZA-licious =====
+Order placed: 12/04/2026 02:54 AM
+
+Customer: Elyana (206-712-3773)
+
+1) Personal 8 inch Pizza - Thin crust (stuffed)  $10.55
+    Meats:    Pepperoni
+    Cheeses:  Ricotta (extra)
+    Toppings: Onions, Tomatoes (extra)
+    Sauces:   Pesto
+    Sides:    Red Pepper
+
+TOTAL: $10.55
