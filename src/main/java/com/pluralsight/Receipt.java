@@ -13,12 +13,12 @@ public class Receipt {
 
     // RETURNING THE file name
     public String saveReceipt(Order order) {
-        new File(FOLDER).mkdirs(); // creates the folder the first time
+        new File(FOLDER).mkdirs(); // creates the folder
         LocalDateTime placedAt = LocalDateTime.now(); // the moment the customer confirms
         String fileName = placedAt.format(FILE_NAME) + ".txt";
 
         try (FileWriter writer = new FileWriter(FOLDER + "/" + fileName)) {
-            writer.write("===== PIZZA-licious =====\n");
+            writer.write("==========  PIZZA-licious ==========\n");
             writer.write("Order placed: " + placedAt.format(PRINTED) + "\n\n");
             writer.write(order.getDetails() + "\n");
             return fileName;
